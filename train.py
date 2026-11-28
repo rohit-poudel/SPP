@@ -46,3 +46,12 @@ small_model.fit (Xs_train,ys_train)
 small_predicted = small_model.predict(Xs_test)
 small_mae = (ys_test - small_predicted).abs().mean()
 print("MAE without G1 and G2:", small_mae)
+
+compare = pd.DataFrame({
+    "actual": y_test,
+    "predicted_all": predicted.round(1),
+    "predicted_no_G1_G2": small_predicted.round(1),
+
+})
+print("First 10 test students: real vs predicted grades")
+print(compare.head(10))
