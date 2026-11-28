@@ -10,4 +10,7 @@ print(df.head())
 print("data types of the columns:")
 print(df.dtypes)
 print("missing value:",df.isnull().sum().sum())
-
+print("Summary of the final grade (G3):")
+print(df["G3"].describe()) #describe() give a quick statistical summarry of a G3 column
+print("number of students who zeroed:")
+print((df["G3"]==0).sum()) #count the number of students who failed
