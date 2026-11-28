@@ -21,3 +21,23 @@ Created a separate virtual environment .venv with `py -m venv .venv`. It is done
      Used for exploring and cleaning the student dataset.
   2. Scikit-learn(1.9.1): The machine learning library.
      Used later for models train/test splits and metrics.
+
+ ## Results
+     Baseline guess: 10.325949367088608
+     Baseline MAE: 3.64585002403461
+     Model MAE: 1.6466656197147518
+     MAE without G1 and G2: 3.39526092580192
+| Student row | Actual | Predicted (all features) | Predicted (no G1/G2) |
+|---|---|---|---|
+| 78 | 10 | 6.0 | 1.9 |
+| 371 | 12 | 11.5 | 7.5 |
+| 248 | 5 | 2.9 | 8.3 |
+| 55 | 10 | 8.8 | 11.6 |
+| 390 | 9 | 8.6 | 10.2 |
+| 223 | 13 | 11.9 | 9.4 ||
+
+| Model | Test MAE (79 students) |
+|---|---|
+| Baseline (guess 10.33 for everyone) | 3.65 |
+| Linear regression, all features | 1.65 |
+| Linear regression, without G1 and G2 | 3.40 |
