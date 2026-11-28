@@ -1,6 +1,7 @@
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 import pandas as pd
+import joblib
 
 df = pd.read_csv(r"data\raw\student\student-mat.csv", sep=";")
 
@@ -55,3 +56,19 @@ compare = pd.DataFrame({
 })
 print("First 10 test students: real vs predicted grades")
 print(compare.head(10))
+
+
+print("Compact model: 6 inputs")
+X_ui = df[["G1", "G2", "studytime", "absences", "failures", "health"]]
+Xu_train, Xu_test, yu_train, yu_test = train_test_split(X_ui, y, test_size=0.2, random_state=42)
+ui_model = LinearRegression()
+ui_model.fit(Xu_train, yu_train)
+ui_predicted = ui_model.predict(Xu_test)
+ui_mae = (yu_test - ui_predicted).abs().mean()
+print("Compact model MAE:", ui_mae)
+
+joblib.dump(ui_model, "ui_model.joblib")
+print("Saved the compact model to ui_model.joblib")
+loaded_model = joblib.load("ui_model.joblib")
+print("Loaded model, first 3 predictions:", loaded_model.predict(Xu_test)[:3])
+print("Original model, first 3 predicitions:", ui_predicted[:3])
