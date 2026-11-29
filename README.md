@@ -15,6 +15,17 @@
 
  ## Status
 Created a separate virtual environment .venv with `py -m venv .venv`. It is done so that each project gets its own private set of packages, so one project's need can't break another's and also to avoid version conflicts as different projects can use different versions of the same packages.
+## Status
+
+First version complete. 
+
+- Explored the UCI Student Performance data (`student-mat.csv`, 395 students, no missing values).
+- Built a baseline (guess the average grade): test MAE 3.65.
+- Trained a linear regression with all features: test MAE 1.65. Without the earlier grades `G1` and `G2`, it rises to 3.40, so those grades carry most of the predictive value.
+- Trained a compact model on six inputs (`G1`, `G2`, `studytime`, `absences`, `failures`, `health`): test MAE 1.34.
+- Built a small Streamlit app (`app.py`) that loads the saved compact model (`ui_model.joblib`) and predicts the final grade from those six inputs.
+
+Next: cross-validation, a second model type, and investigating the students with a final grade of 0.
 
  ## Packages installed:
   1. Pandas(3.1.1): Loads and handles tabular data as Dataframes.
