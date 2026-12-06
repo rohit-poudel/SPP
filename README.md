@@ -15,7 +15,7 @@
 
  ## Status
 Created a separate virtual environment .venv with `py -m venv .venv`. It is done so that each project gets its own private set of packages, so one project's need can't break another's and also to avoid version conflicts as different projects can use different versions of the same packages.
-## Status
+
 
 First version complete. 
 
@@ -52,3 +52,30 @@ Next: cross-validation, a second model type, and investigating the students with
 | Baseline (guess 10.33 for everyone) | 3.65 |
 | Linear regression, all features | 1.65 |
 | Linear regression, without G1 and G2 | 3.40 |
+
+## How to run the app
+
+Requires Python 3 on Windows. The saved model was built with the versions pinned in `requirements.txt`.
+
+1. Get the code:
+```
+git clone https://github.com/rohit-poudel/SPP.git
+cd SPP
+```
+
+2. Create a virtual environment:
+```
+py -m venv .venv
+```
+
+3. Install the packages:
+```
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+4. Start the app (run this from inside the SPP folder):
+```
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+The app uses the saved model `ui_model.joblib` and asks for G1 and G2 (earlier grades), so you do not need the dataset to run it.
